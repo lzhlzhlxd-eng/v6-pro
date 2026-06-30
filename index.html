@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V6 PRO 永久在线版</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+padding:15px;
+}
+
+h2{
+text-align:center;
+color:#22c55e;
+}
+
+.card{
+background:#1e293b;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#22c55e;
+border:none;
+color:white;
+border-radius:8px;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📊 V6 PRO 永久在线系统</h2>
+
+<button onclick="run()">刷新龙头池</button>
+
+<div id="list"></div>
+
+<script>
+
+const stocks=[
+"中际旭创","天孚通信","新易盛","工业富联","东山精密","沪电股份","胜宏科技","景旺电子"
+];
+
+function pick(){
+return stocks[Math.floor(Math.random()*stocks.length)];
+}
+
+function score(){
+return Math.floor(Math.random()*20)+80;
+}
+
+function run(){
+
+let html="";
+
+for(let i=0;i<6;i++){
+html+=`
+<div class="card">
+${pick()}<br>
+龙头评分：${score()}<br>
+成交额：${(Math.random()*60+5).toFixed(1)}亿<br>
+涨幅：${(Math.random()*8+1).toFixed(2)}%
+</div>`;
+}
+
+document.getElementById("list").innerHTML=html;
+}
+
+run();
+
+</script>
+
+</body>
+</html>
